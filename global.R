@@ -15,8 +15,8 @@ minSpaDESproject <- "0.1.1.9037"
 installedSP <- tryCatch(as.character(utils::packageDescription("SpaDES.project", fields = "Version")),
                         warning = function(w) NA_character_, error = function(e) NA_character_)
 if (isNamespaceLoaded("SpaDES.project") &&
-    utils::packageVersion("SpaDES.project") < minSpaDESproject) {
-  stop("An old SpaDES.project (", utils::packageVersion("SpaDES.project"), " < ", minSpaDESproject,
+    package_version(getNamespaceVersion("SpaDES.project")) < minSpaDESproject) {   # version registered in memory, not on disk
+  stop("An old SpaDES.project (", getNamespaceVersion("SpaDES.project"), " < ", minSpaDESproject,
        ") is already loaded in this R session. Restart R and run this script again.", call. = FALSE)
 }
 if (is.na(installedSP) || package_version(installedSP) < minSpaDESproject) {
