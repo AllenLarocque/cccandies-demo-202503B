@@ -10,8 +10,16 @@
 # from r-universe; it brings Require. setupProject() below installs everything else, with the minimum
 # versions given in its `require`/`packages` (Require >= 1.0.1.9003, reticulate >= 1.43.0).
 repos <- c("https://predictiveecology.r-universe.dev", getOption("repos"))     # r-universe first in the repo list
-if (!requireNamespace("SpaDES.project", quietly = TRUE) ||
-    packageVersion("SpaDES.project") < "0.1.1.9037") {
+minSpaDESproject <- "0.1.1.9037"
+# Version of SpaDES.project on the library path, read from DESCRIPTION without loading the namespace
+installedSP <- tryCatch(as.character(utils::packageDescription("SpaDES.project", fields = "Version")),
+                        warning = function(w) NA_character_, error = function(e) NA_character_)
+if (isNamespaceLoaded("SpaDES.project") &&
+    utils::packageVersion("SpaDES.project") < minSpaDESproject) {
+  stop("An old SpaDES.project (", utils::packageVersion("SpaDES.project"), " < ", minSpaDESproject,
+       ") is already loaded in this R session. Restart R and run this script again.", call. = FALSE)
+}
+if (is.na(installedSP) || package_version(installedSP) < minSpaDESproject) {
   install.packages("SpaDES.project", repos = repos)
 }
 
