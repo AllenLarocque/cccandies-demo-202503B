@@ -6,17 +6,13 @@
 
 ## Currently WIP global pending
 
-# Bootstrap setup:
-repos <- c("https://predictiveecology.r-universe.dev", getOption("repos"))     # Define a list of repos; add r-universe to the beginning of the repo list
-source("https://raw.githubusercontent.com/PredictiveEcology/pemisc/refs/heads/development/R/getOrUpdatePkg.R")   # Source the getOrUpdatePkg function
-getOrUpdatePkg(c("Require", "SpaDES.project","reticulate"),
-               c("1.0.1.9003", "0.1.1.9037","1.43.0")) # This checks if the version is newer than the one defined in the list, and only installs/updates if it is not
-
-# Install SpaDES.project if needed and related packages:
-if (!require("SpaDES.project")){
-  Require::Require(c("SpaDES.project", "SpaDES.core", "reproducible"),
-                   repos = repos,
-                   dependencies = TRUE)
+# Bootstrap setup (SpaDES.project vignette pattern): the only manual install is SpaDES.project itself,
+# from r-universe; it brings Require. setupProject() below installs everything else, with the minimum
+# versions given in its `require`/`packages` (Require >= 1.0.1.9003, reticulate >= 1.43.0).
+repos <- c("https://predictiveecology.r-universe.dev", getOption("repos"))     # r-universe first in the repo list
+if (!requireNamespace("SpaDES.project", quietly = TRUE) ||
+    packageVersion("SpaDES.project") < "0.1.1.9037") {
+  install.packages("SpaDES.project", repos = repos)
 }
 
 try(Require::setLinuxBinaryRepo())  # try(): it reads cran.r-project.org/CRAN_mirrors.csv; if that host is unreachable, repos stay as they are. Use pre-compiled binary packages for Linux instead of compiling from source. This should be faster, be more stable, and work better without root access.
@@ -73,7 +69,8 @@ if (exists("runOverrides", inherits = FALSE)) list2env(runOverrides, envir = env
 localModules <- modules[!grepl("/", modules)]
 
 simin <- SpaDES.project::setupProject(
-  require = c("reticulate",
+  require = c("reticulate (>= 1.43.0)",
+              "Require (>= 1.0.1.9003)",
               "AllenLarocque/scfmutils@3521c8e945a7f6b9f3a3482d6fbfbb0b592e469d (>= 2.0.9.9012)", # = feature/ws3-fresh-integration: PE PRs #18 (fireMultiplier) + #17 (NULL targets), until merged upstream
               "terra"),
 
@@ -168,7 +165,7 @@ simin <- SpaDES.project::setupProject(
     # ws3Verify_FRESH params are set after setupProject() (local module, see below)
   ),
   packages = c("gert", "PredictiveEcology/LandR@development",
-               "reticulate", "httr", "RCurl", "XML","bcdata",
+               "reticulate (>= 1.43.0)", "Require (>= 1.0.1.9003)", "httr", "RCurl", "XML","bcdata",
                "PredictiveEcology/SpaDES.core@development (>= 3.0.3.9003)",
                "PredictiveEcology/reproducible@development (>= 3.2.1.9075)"  # SpaDES.core@development needs this
                ),
