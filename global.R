@@ -168,7 +168,7 @@ simin <- SpaDES.project::setupProject(
                                  .plotInterval = 1),
     scfmDataPrep = list(.useParallelFireRegimePolys = TRUE, #use Greg's cores
                         targetN = targetN,
-                        fireMultiplier = fireMultiplier),  # Multiplier to scale fire at parameter estimation (1.0 = normal, 2.0 = double, 0.0 = no fire). Scales targetBurnRate relative to observed data.
+                        fireMultiplier = fireMultiplier),  # Multiplier to scale fire at parameter estimation (1.0 = normal, 2.0 = double, values below 1 reduce fire; 0 is the minimum, not a no-fire switch). Scales targetBurnRate relative to observed data.
     fireHarvestPlots = list(resInHA = NULL) # NULL means calculate from rasterToMatch
     # ws3Verify_FRESH params are set after setupProject() (local module, see below)
   ),
