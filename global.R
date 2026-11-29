@@ -97,7 +97,7 @@ simin <- SpaDES.project::setupProject(
   tif.path = "tif",           # path to tifs, relative to the input directory
   target.masks = list(c('? ? ? ?')), # do not modify. AL: I don't know what this is
 
-  # The below are modifiable in expr.R. Defaults are defined in defaultDots below:
+  # The below can be overridden per run by experiment.R. Defaults are defined in defaultDots below:
   basenames=basenames,                        # A list of 'basenames' to use. Depends on the datalad datastructure prepared by Greg Paradis and the UBC FRESH lab.
   base.year=base.year,                        # first year of harvest planning
   horizon=horizon,                            # The number of planning periods to include in optimization
