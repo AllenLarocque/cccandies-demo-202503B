@@ -79,7 +79,7 @@ localModules <- modules[!grepl("/", modules)]
 simin <- SpaDES.project::setupProject(
   require = c("reticulate (>= 1.43.0)",
               "Require (>= 1.0.1.9003)",
-              "AllenLarocque/scfmutils@3521c8e945a7f6b9f3a3482d6fbfbb0b592e469d (>= 2.0.9.9012)", # = feature/ws3-fresh-integration: PE PRs #18 (fireMultiplier) + #17 (NULL targets), until merged upstream
+              "scfmutils",  # attach only; which repo it is installed from is set first in `packages` below
               "terra"),
 
   # Paths:
@@ -171,7 +171,12 @@ simin <- SpaDES.project::setupProject(
     fireHarvestPlots = list(resInHA = NULL) # NULL means calculate from rasterToMatch
     # ws3Verify_FRESH params are set after setupProject() (local module, see below)
   ),
-  packages = c("gert", "PredictiveEcology/LandR@development",
+  # The fork's scfmutils must come FIRST: setupProject() passes c(packages, module reqdPkgs, require) to
+  # Require, which keeps the first GitHub ref when one package is asked for from two repos with the same
+  # minimum version. The scfm modules ask for PredictiveEcology/scfmutils@development (>= 2.0.9.9012), so
+  # listing the fork only in `require` installs PE's branch (2.0.9.9010) on a fresh library.
+  packages = c("AllenLarocque/scfmutils@3521c8e945a7f6b9f3a3482d6fbfbb0b592e469d (>= 2.0.9.9012)", # = feature/ws3-fresh-integration: PE PRs #18 (fireMultiplier) + #17 (NULL targets), until merged upstream
+               "gert", "PredictiveEcology/LandR@development",
                "reticulate (>= 1.43.0)", "Require (>= 1.0.1.9003)", "httr", "RCurl", "XML","bcdata",
                "PredictiveEcology/SpaDES.core@development (>= 3.0.3.9003)",
                "PredictiveEcology/reproducible@development (>= 3.2.1.9075)"  # SpaDES.core@development needs this
