@@ -51,8 +51,8 @@ verifyRep = 1L            # ws3Verify_FRESH: replicate number on every ws3Verify
 pythonPath = NA  # NA: spades_ws3_dataInit installs Python 3.12 itself
 
 modules = c(
-  "AllenLarocque/spades_ws3_dataInit@e5c0fec0ca8de216e96659517721af57c7cf7eec", # = dev (fork PRs #1-#5: container-run fixes, pythonPath, multi-TSA labels fix, resolveTsaOverlaps); pinned by SHA, keep equal to the modules/spades_ws3_dataInit gitlink
-  "AllenLarocque/spades_ws3@189ef9d205dc9f0adc03851808956a49eb21aba1", # = dev (fork PRs #1-#3: age-reset sync, horizon fix, harvestTiming); keep equal to the modules/spades_ws3 gitlink
+  "AllenLarocque/spades_ws3_dataInit@4f85af7c60152bb02c074b587e58d76af3eca456", # = allen-dev (fork PRs #1-#5: container-run fixes, pythonPath, multi-TSA labels fix, resolveTsaOverlaps; #6 Python parameters; #7 supplied hdt); pinned by SHA, keep equal to the modules/spades_ws3_dataInit gitlink
+  "AllenLarocque/spades_ws3@a795d2badc449c6efe9b1b97504bf50fbdb99f54", # = allen-dev (fork PRs #1-#3: age-reset sync, horizon fix, harvestTiming; #4 workingPath, buildModelAt; #5 period_length); keep equal to the modules/spades_ws3 gitlink
   "AllenLarocque/spades_ws3_landrAge@f3ed7ad06c10e4886e4592f32e81c17a18dcfc54", # = PE (fork PRs #2, #3: burn-reset priority, applied harvest); keep equal to the modules/spades_ws3_landrAge gitlink
   "AllenLarocque/scfm@9213cb43a4a0a79d7874a8e0dab568ee5c4110b3", # = feature/fireMultiplier (scfmDataPrep fireMultiplier; not on development until its PE PR, after scfmutils#18); keep equal to the modules/scfm gitlink
   "ws3Verify_FRESH"                               # Local module for verification plots
@@ -101,7 +101,6 @@ simin <- SpaDES.project::setupProject(
   basenames=basenames,                        # A list of 'basenames' to use. Depends on the datalad datastructure prepared by Greg Paradis and the UBC FRESH lab.
   base.year=base.year,                        # first year of harvest planning
   horizon=horizon,                            # The number of planning periods to include in optimization
-  period_length=period_length,                # The length of time that WS3 bins in the optimization algorithm
   planning_period_freq=planning_period_freq,  # The number of years between planning events.
   scheduler.mode=scheduler.mode,              # Change these to set scheduler mode between 'areacontrol' and 'optimize'
   times=times,                                # Used in scfm and LandR. This determines how long the simulation will run
@@ -115,7 +114,6 @@ simin <- SpaDES.project::setupProject(
   defaultDots = list(basenames = list("tsa41","tsa40"),
                      base.year = 2020,
                      horizon= 10,
-                     period_length=10,
                      planning_period_freq = 10,
                      scheduler.mode = "optimize",
                      times = list(start = 0, end = 100),
@@ -156,6 +154,7 @@ simin <- SpaDES.project::setupProject(
                                merge.approach = c("mosaic")),   # What terra function to use for merging landscape rasters? Use terra:mosaic if neighbouring cells blend incorrectly; terra:merge may be faster. Mosaic is default.
     spades_ws3 = list(basenames = basenames,
                       horizon = horizon,
+                      period_length = period_length,  # years per ws3 planning period
                       enable.debugpy = FALSE,
                       base.year = base.year,
                       scheduler.mode = scheduler.mode,
