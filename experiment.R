@@ -12,6 +12,8 @@ runs <- expand.grid(fireMultiplier = c(1.0, 1.5),
                     stringsAsFactors = FALSE)
 ## Optional column `endYear`: simulation end year (times = list(start = 0, end = endYear)).
 ## Left out, a run keeps global.R's `times`. For example: runs$endYear <- 10
+## Any other column is passed to global.R as the setting of the same name, for example
+## runs$n_ws3_workers <- 1L (ws3 worker processes; fewer use less memory).
 ## Rows run one after the other. Raising nAtOnce above 1 lets rows enter spades_ws3_dataInit's shared
 ## setup together (same r-reticulate environment, same dataset checkout); that is only safe with
 ## reinstallPython = FALSE (spades_ws3_dataInit PR #6) and a dataset fetched beforehand.
@@ -37,6 +39,8 @@ runCode <- function(i) {
              verifyRep = as.integer(r$rep),
              pythonPath = pythonPath)
   if ("endYear" %in% names(r)) ov$times <- list(start = 0, end = r$endYear)
+  for (nm in setdiff(names(r), c("fireMultiplier", "scheduler.mode", "rep", "basenames", "endYear")))
+    ov[[nm]] <- r[[nm]]
   if (nzchar(fake)) return(if (fake == "fail1" && i == 1) "quit(status = 1)" else "quit(status = 0)")
   paste0('source("R/launcherSetup.R"); launcherProjectLibrary(); runOverrides <- ',
          paste(deparse(ov, width.cutoff = 500L), collapse = " "), '; source("global.R")')
