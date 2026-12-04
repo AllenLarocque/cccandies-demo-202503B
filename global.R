@@ -54,7 +54,7 @@ modules = c(
   "AllenLarocque/spades_ws3_dataInit@4f85af7c60152bb02c074b587e58d76af3eca456", # = allen-dev (fork PRs #1-#5: container-run fixes, pythonPath, multi-TSA labels fix, resolveTsaOverlaps; #6 Python parameters; #7 supplied hdt); pinned by SHA, keep equal to the modules/spades_ws3_dataInit gitlink
   "AllenLarocque/spades_ws3@a795d2badc449c6efe9b1b97504bf50fbdb99f54", # = allen-dev (fork PRs #1-#3: age-reset sync, horizon fix, harvestTiming; #4 workingPath, buildModelAt; #5 period_length); keep equal to the modules/spades_ws3 gitlink
   "AllenLarocque/spades_ws3_landrAge@f3ed7ad06c10e4886e4592f32e81c17a18dcfc54", # = PE (fork PRs #2, #3: burn-reset priority, applied harvest); keep equal to the modules/spades_ws3_landrAge gitlink
-  "AllenLarocque/scfm@9213cb43a4a0a79d7874a8e0dab568ee5c4110b3", # = feature/fireMultiplier (scfmDataPrep fireMultiplier; not on development until its PE PR, after scfmutils#18); keep equal to the modules/scfm gitlink
+  "AllenLarocque/scfm@d0fb5e84c14d65d4846dc56b6b2d7bf7859e8953", # = fork allen-dev release commit (scfmDataPrep fireMultiplier; modules require the fork's scfmutils@2ba92c4); keep equal to the modules/scfm gitlink
   "ws3Verify_FRESH"                               # Local module for verification plots
   #"AllenLarocque/spades_ws3_diag_FRESH@main",        # This module contains diagnostic plots for the WS3_FRESH module
   #"AllenLarocque/spades_ws3_scfm_diag_FRESH@main"    # This module contains diagnostic plots for the WS3_FRESH_scfm module
@@ -171,11 +171,10 @@ simin <- SpaDES.project::setupProject(
     fireHarvestPlots = list(resInHA = NULL) # NULL means calculate from rasterToMatch
     # ws3Verify_FRESH params are set after setupProject() (local module, see below)
   ),
-  # The fork's scfmutils must come FIRST: setupProject() passes c(packages, module reqdPkgs, require) to
+  # The fork's scfmutils comes FIRST: setupProject() passes c(packages, module reqdPkgs, require) to
   # Require, which keeps the first GitHub ref when one package is asked for from two repos with the same
-  # minimum version. The scfm modules ask for PredictiveEcology/scfmutils@development (>= 2.0.9.9012), so
-  # listing the fork only in `require` installs PE's branch (2.0.9.9010) on a fresh library.
-  packages = c("AllenLarocque/scfmutils@3521c8e945a7f6b9f3a3482d6fbfbb0b592e469d (>= 2.0.9.9012)", # = feature/ws3-fresh-integration: PE PRs #18 (fireMultiplier) + #17 (NULL targets), until merged upstream
+  # minimum version. The pinned scfm modules ask for the same commit; keep the two equal.
+  packages = c("AllenLarocque/scfmutils@2ba92c482e4e4e4742c31d47583505414d33ea8c (>= 2.0.9.9012)", # = fork allen-dev release commit: fireMultiplier + NULL-target fix
                "gert", "PredictiveEcology/LandR@development",
                "reticulate (>= 1.43.0)", "Require (>= 1.0.1.9003)", "httr", "RCurl", "XML","bcdata",
                "PredictiveEcology/SpaDES.core@development (>= 3.0.3.9003)",
