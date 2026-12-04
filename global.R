@@ -49,10 +49,11 @@ targetN = 2000            # scfmDataPrep fire-regime calibration sample size (10
 verifyScenario = "default" # ws3Verify_FRESH: scenario label on every ws3VerifyTables row (no "_"; SpaDES.experiment runs set it from their folder name)
 verifyRep = 1L            # ws3Verify_FRESH: replicate number on every ws3VerifyTables row
 pythonPath = NA  # NA: spades_ws3_dataInit installs Python 3.12 itself
+pythonSeed = NA_integer_  # spades_ws3: seed for ws3's Python random number generators (harvest spatial allocation). NA: not seeded; set it (with set.seed()) for exactly repeatable runs
 
 modules = c(
   "AllenLarocque/spades_ws3_dataInit@4f85af7c60152bb02c074b587e58d76af3eca456", # = allen-dev (fork PRs #1-#5: container-run fixes, pythonPath, multi-TSA labels fix, resolveTsaOverlaps; #6 Python parameters; #7 supplied hdt); pinned by SHA, keep equal to the modules/spades_ws3_dataInit gitlink
-  "AllenLarocque/spades_ws3@a795d2badc449c6efe9b1b97504bf50fbdb99f54", # = allen-dev (fork PRs #1-#3: age-reset sync, horizon fix, harvestTiming; #4 workingPath, buildModelAt; #5 period_length); keep equal to the modules/spades_ws3 gitlink
+  "AllenLarocque/spades_ws3@6d9f7e7f2099418e3ea2a4c2397d5e288db96968", # = allen-dev (fork PRs #1-#3: age-reset sync, horizon fix, harvestTiming; #4 workingPath, buildModelAt; #5 period_length; #8 pythonSeed); keep equal to the modules/spades_ws3 gitlink
   "AllenLarocque/spades_ws3_landrAge@f3ed7ad06c10e4886e4592f32e81c17a18dcfc54", # = PE (fork PRs #2, #3: burn-reset priority, applied harvest); keep equal to the modules/spades_ws3_landrAge gitlink
   "AllenLarocque/scfm@d0fb5e84c14d65d4846dc56b6b2d7bf7859e8953", # = fork allen-dev release commit (scfmDataPrep fireMultiplier; modules require the fork's scfmutils@2ba92c4); keep equal to the modules/scfm gitlink
   "ws3Verify_FRESH"                               # Local module for verification plots
@@ -162,6 +163,7 @@ simin <- SpaDES.project::setupProject(
                       workers=n_ws3_workers,
                       saveFM = TRUE,                    # Enable saving of fm objects
                       harvestTiming = harvestTiming,
+                      pythonSeed = pythonSeed,          # NA (default): ws3's Python RNGs not seeded
                       saveFM.path = "fm_checkpoints"),
     spades_ws3_diag_FRESH = list(.plotInitialTime = 0,
                                  .plotInterval = 1),
