@@ -176,11 +176,18 @@ simin <- SpaDES.project::setupProject(
   # The fork's scfmutils comes FIRST: setupProject() passes c(packages, module reqdPkgs, require) to
   # Require, which keeps the first GitHub ref when one package is asked for from two repos with the same
   # minimum version. The pinned scfm modules ask for the same commit; keep the two equal.
+  # GitHub packages are pinned by commit SHA. When one package is asked for more than once, Require keeps
+  # the request with the highest minimum version, so each pin's minimum version is the version at that
+  # commit: higher than any module's reqdPkgs, which still name @development (LandR, SpaDES.core,
+  # reproducible, pemisc, SpaDES.tools). To move a pin, change the SHA and the version together.
   packages = c("AllenLarocque/scfmutils@2ba92c482e4e4e4742c31d47583505414d33ea8c (>= 2.0.9.9012)", # = fork allen-dev release commit: fireMultiplier + NULL-target fix
-               "gert", "PredictiveEcology/LandR@development",
+               "gert",
+               "PredictiveEcology/LandR@dee1f6a1fd196bd103f9e698cc526695cd47a23e (>= 1.2.0.9068)",        # development, 2026-12-01
                "reticulate (>= 1.43.0)", "Require (>= 1.0.1.9003)", "httr", "RCurl", "XML","bcdata",
-               "PredictiveEcology/SpaDES.core@development (>= 3.0.3.9003)",
-               "PredictiveEcology/reproducible@development (>= 3.2.1.9075)"  # SpaDES.core@development needs this
+               "PredictiveEcology/SpaDES.core@8f0571e3e9822d41c9134dfb6601670ffa2cd43b (>= 3.2.1.9083)",  # development, 2026-12-01
+               "PredictiveEcology/reproducible@bba148b954537417c27d96d31f0a51dd7cd449f2 (>= 3.2.1.9091)", # development, 2026-12-01; SpaDES.core development needs it
+               "PredictiveEcology/pemisc@09394329151d3fcfec88b5a95333406ad52975c6 (>= 0.0.4.9018)",       # development, 2026-11-10 (scfm reqdPkgs)
+               "PredictiveEcology/SpaDES.tools@d50c2c7093bfe5e3e0caaa98c42f336ba4dd96b1 (>= 2.2.0)"       # main = 2.2.0 release (scfmEscape reqdPkgs)
                ),
   sppEquiv = {
     spp <- LandR::sppEquivalencies_CA[LandR %in% c("Pinu_con", "Pinu_ban",
