@@ -85,16 +85,16 @@ settings; `harvest-fire-200yr.R` runs the full 200-year set (harvest scheduling 
    fire multiplier 1.0 and 1.5 × 5 replicates (20 runs, one after the other, one ws3 worker):
 
    ```sh
-   Rscript harvest-fire-200yr.R                       # all 20 runs, about 23 h
-   HARVEST_FIRE_REPS=1 Rscript harvest-fire-200yr.R    # one replicate (4 runs), about 4.5 h
+   Rscript harvest-fire-200yr.R                       # all 20 runs, about 25 h
+   HARVEST_FIRE_REPS=1 Rscript harvest-fire-200yr.R    # one replicate (4 runs), about 5 h
    ```
 
    Replicate `r` sets `pythonSeed = r`, so ws3's harvest allocation repeats for the same
    replicate; fire and succession draw from R's random numbers, which are not seeded, so they
    differ between replicates (and between repeats of one). Labels end in `_200yr`, for example
-   `areacontrol_fm1.5_rep3_200yr`. Each run needs about 44 GB of RAM and writes about 8 GB to
-   `output/<label>/`, almost all ws3 forest-model checkpoints (`fm_checkpoints/`), so the set
-   needs about 170 GB of free disk.
+   `areacontrol_fm1.5_rep3_200yr`. Each run needs about 44 GB of RAM. An `optimize` run writes
+   about 8 GB to `output/<label>/`, almost all ws3 forest-model checkpoints (`fm_checkpoints/`);
+   an `areacontrol` run about 90 MB. The set needs about 85 GB of free disk.
 
 ### How long it takes
 
@@ -102,7 +102,7 @@ settings; `harvest-fire-200yr.R` runs the full 200-year set (harvest scheduling 
 |---|---|---|
 | `global_minimal.R` (installs, downloads, scfm calibration) | about 2–2.5 h at ~3 MB/s | about 20 min |
 | `experiment.R`, 8 runs × 10 years on TSA 40, `n_ws3_workers = 1` | about 2 h (includes one scfm calibration per fire multiplier, 20–40 min each) | 5–10 min per run, about 1 h for all 8 |
-| `harvest-fire-200yr.R`, 20 runs × 200 years on TSA 40 | (after `experiment.R`) | about 90 min per `optimize` run, 50 min per `areacontrol` run; about 23 h for all 20 |
+| `harvest-fire-200yr.R`, 20 runs × 200 years on TSA 40 | (after `experiment.R`) | about 90 min per `optimize` run, 55 min per `areacontrol` run; about 25 h for all 20 |
 
 Most of the first run is downloading: the ws3 dataset (~4 GB) and the land-cover rasters scfm
 uses.
