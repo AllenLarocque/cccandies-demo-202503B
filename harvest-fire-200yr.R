@@ -6,6 +6,7 @@
 ## logs/run<i>_<label>.log and output/<label>/, with labels such as optimize_fm1.5_rep3_200yr.
 ##   Rscript harvest-fire-200yr.R                             # all 20 runs
 ##   HARVEST_FIRE_REPS=2,3 Rscript harvest-fire-200yr.R        # only these replicates
+##   HARVEST_FIRE_SKIP_DONE=1 Rscript harvest-fire-200yr.R    # resume: skip runs that finished
 ##   EXPERIMENT_DRYRUN=1 Rscript harvest-fire-200yr.R         # print each run's code, run nothing
 ## One run takes about 55 min (areacontrol) or 90 min (optimize) and peaks at about 44 GB of RAM.
 ## An optimize run writes about 8 GB, almost all ws3 forest-model checkpoints
@@ -19,5 +20,12 @@ runs$endYear <- 200
 runs$n_ws3_workers <- 1L  # one ws3 worker: ~44 GB per run instead of 52+ GB with global.R's 10
 runs$pythonSeed <- runs$rep
 labelSuffix <- "_200yr"
+## HARVEST_FIRE_SKIP_DONE=1: leave out runs that already finished (their output folder holds the
+## last year's ws3VerifyTables file), e.g. to resume a set after an interruption
+if (nzchar(Sys.getenv("HARVEST_FIRE_SKIP_DONE"))) {
+  done <- file.exists(file.path("output", with(runs, paste0(scheduler.mode, "_fm", fireMultiplier, "_rep", rep, labelSuffix)),
+                                paste0("ws3VerifyTables_year", runs$endYear, ".rds")))
+  message("Skipping ", sum(done), " finished run(s)"); runs <- runs[!done, , drop = FALSE]; rownames(runs) <- NULL
+}
 
 source("experiment.R")

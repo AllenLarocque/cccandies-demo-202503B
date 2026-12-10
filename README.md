@@ -87,6 +87,7 @@ settings; `harvest-fire-200yr.R` runs the full 200-year set (harvest scheduling 
    ```sh
    Rscript harvest-fire-200yr.R                       # all 20 runs, about 25 h
    HARVEST_FIRE_REPS=1 Rscript harvest-fire-200yr.R    # one replicate (4 runs), about 5 h
+   HARVEST_FIRE_SKIP_DONE=1 Rscript harvest-fire-200yr.R  # resume an interrupted set: skip finished runs
    ```
 
    Replicate `r` sets `pythonSeed = r`, so ws3's harvest allocation repeats for the same
