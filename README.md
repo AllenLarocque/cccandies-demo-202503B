@@ -85,7 +85,7 @@ settings; `harvest-fire-200yr.R` runs the full 200-year set (harvest scheduling 
    fire multiplier 1.0 and 1.5 × 5 replicates (20 runs, one after the other, one ws3 worker):
 
    ```sh
-   Rscript harvest-fire-200yr.R                       # all 20 runs, about 25 h
+   Rscript harvest-fire-200yr.R                       # all 20 runs, about 26 h
    HARVEST_FIRE_REPS=1 Rscript harvest-fire-200yr.R    # one replicate (4 runs), about 5 h
    HARVEST_FIRE_SKIP_DONE=1 Rscript harvest-fire-200yr.R  # resume an interrupted set: skip finished runs
    ```
@@ -103,7 +103,7 @@ settings; `harvest-fire-200yr.R` runs the full 200-year set (harvest scheduling 
 |---|---|---|
 | `global_minimal.R` (installs, downloads, scfm calibration) | about 2–2.5 h at ~3 MB/s | about 20 min |
 | `experiment.R`, 8 runs × 10 years on TSA 40, `n_ws3_workers = 1` | about 2 h (includes one scfm calibration per fire multiplier, 20–40 min each) | 5–10 min per run, about 1 h for all 8 |
-| `harvest-fire-200yr.R`, 20 runs × 200 years on TSA 40 | (after `experiment.R`) | about 90 min per `optimize` run, 55 min per `areacontrol` run; about 25 h for all 20 |
+| `harvest-fire-200yr.R`, 20 runs × 200 years on TSA 40 | (after `experiment.R`) | 86–115 min per `optimize` run, 49–66 min per `areacontrol` run; 25.8 h for all 20 (measured December 2026) |
 
 Most of the first run is downloading: the ws3 dataset (~4 GB) and the land-cover rasters scfm
 uses.
