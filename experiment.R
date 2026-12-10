@@ -5,11 +5,14 @@
 ## Print the code of every run without running anything:
 ##   EXPERIMENT_DRYRUN=1 Rscript experiment.R
 
-runs <- expand.grid(fireMultiplier = c(1.0, 1.5),
-                    scheduler.mode = c("optimize", "areacontrol"),
-                    rep = 1:2,
-                    basenames = "tsa40",
-                    stringsAsFactors = FALSE)
+## A script that defines `runs` (and optionally `labelSuffix`) before source("experiment.R") runs
+## its own table instead; harvest-fire-200yr.R does this.
+if (!exists("runs")) runs <- expand.grid(fireMultiplier = c(1.0, 1.5),
+                                         scheduler.mode = c("optimize", "areacontrol"),
+                                         rep = 1:2,
+                                         basenames = "tsa40",
+                                         stringsAsFactors = FALSE)
+if (!exists("labelSuffix")) labelSuffix <- ""  # appended to each run label, e.g. "_200yr"
 ## Optional column `endYear`: simulation end year (times = list(start = 0, end = endYear)).
 ## Left out, a run keeps global.R's `times`. For example: runs$endYear <- 10
 ## Any other column is passed to global.R as the setting of the same name, for example
@@ -28,7 +31,7 @@ pythonPath <- if (dryRun || nzchar(fake)) NA_character_ else {
   launcherManagedPython()  # once, here, not in every child
 }
 
-runLabel <- function(i) with(runs[i, ], paste0(scheduler.mode, "_fm", fireMultiplier, "_rep", rep))
+runLabel <- function(i) with(runs[i, ], paste0(scheduler.mode, "_fm", fireMultiplier, "_rep", rep, labelSuffix))
 
 ## The code one run executes in a fresh Rscript session
 runCode <- function(i) {

@@ -4,7 +4,18 @@ A SpaDES model of forest harvest and fire in British Columbia timber supply area
 [ws3](https://github.com/UBC-FRESH/ws3) plans the harvest (`spades_ws3`, `spades_ws3_dataInit`),
 [scfm](https://github.com/PredictiveEcology/scfm) burns the landscape, and `spades_ws3_landrAge`
 keeps stand ages in step with both. `global.R` defines the run; `experiment.R` runs it over several
-settings.
+settings; `harvest-fire-200yr.R` runs the full 200-year set (harvest scheduling × fire, 5 replicates).
+
+## Status
+
+- Tested end to end on Ubuntu 24.04 in December 2026: the steps below from a fresh clone, and the
+  20-run 200-year set. Every R package and module is pinned to an exact commit in `global.R`, so
+  the same code installs the same versions later. Releases (tags such as `v0.1.0-allen`) mark
+  tested states.
+- This repository is kept in working order at those pins. Work on combining these modules with
+  others (other harvest planners, fireSense, LandR growth) continues in
+  [AllenLarocque/harvestIntegration](https://github.com/AllenLarocque/harvestIntegration).
+- Changes are welcome as pull requests against `allen-dev`.
 
 ## Run on a new machine
 
@@ -25,7 +36,7 @@ settings.
 1. Get the code and the four modules the model uses:
 
    ```sh
-   git clone --branch allen-dev https://github.com/AllenLarocque/cccandies-demo-202503B.git
+   git clone https://github.com/AllenLarocque/cccandies-demo-202503B.git
    cd cccandies-demo-202503B
    git submodule update --init modules/spades_ws3_dataInit modules/spades_ws3 \
        modules/spades_ws3_landrAge modules/scfm
@@ -70,12 +81,29 @@ settings.
    status (0 = success). `EXPERIMENT_DRYRUN=1 Rscript experiment.R` prints each run's code
    without running anything.
 
+4. Optional: the full 200-year set on TSA 40, ws3 scheduler mode `optimize` and `areacontrol` ×
+   fire multiplier 1.0 and 1.5 × 5 replicates (20 runs, one after the other, one ws3 worker):
+
+   ```sh
+   Rscript harvest-fire-200yr.R                       # all 20 runs, about 26 h
+   HARVEST_FIRE_REPS=1 Rscript harvest-fire-200yr.R    # one replicate (4 runs), about 5 h
+   HARVEST_FIRE_SKIP_DONE=1 Rscript harvest-fire-200yr.R  # resume an interrupted set: skip finished runs
+   ```
+
+   Replicate `r` sets `pythonSeed = r`, so ws3's harvest allocation repeats for the same
+   replicate; fire and succession draw from R's random numbers, which are not seeded, so they
+   differ between replicates (and between repeats of one). Labels end in `_200yr`, for example
+   `areacontrol_fm1.5_rep3_200yr`. Each run needs about 44 GB of RAM. An `optimize` run writes
+   about 8 GB to `output/<label>/`, almost all ws3 forest-model checkpoints (`fm_checkpoints/`);
+   an `areacontrol` run about 90 MB. The set needs about 85 GB of free disk.
+
 ### How long it takes
 
 | Step | First time | Again |
 |---|---|---|
 | `global_minimal.R` (installs, downloads, scfm calibration) | about 2–2.5 h at ~3 MB/s | about 20 min |
 | `experiment.R`, 8 runs × 10 years on TSA 40, `n_ws3_workers = 1` | about 2 h (includes one scfm calibration per fire multiplier, 20–40 min each) | 5–10 min per run, about 1 h for all 8 |
+| `harvest-fire-200yr.R`, 20 runs × 200 years on TSA 40 | (after `experiment.R`) | 86–115 min per `optimize` run, 49–66 min per `areacontrol` run; 25.8 h for all 20 (measured December 2026) |
 
 Most of the first run is downloading: the ws3 dataset (~4 GB) and the land-cover rasters scfm
 uses.
