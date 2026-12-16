@@ -28,4 +28,4 @@ if (nzchar(Sys.getenv("HARVEST_FIRE_SKIP_DONE"))) {
   message("Skipping ", sum(done), " finished run(s)"); runs <- runs[!done, , drop = FALSE]; rownames(runs) <- NULL
 }
 
-source("experiment.R")
+if (nrow(runs) > 0) source("experiment.R") else message("Nothing left to run")
