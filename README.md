@@ -9,9 +9,10 @@ settings; `harvest-fire-200yr.R` runs the full 200-year set (harvest scheduling 
 ## Status
 
 - Tested end to end on Ubuntu 24.04 in December 2026: the steps below from a fresh clone, and the
-  20-run 200-year set. Every R package and module is pinned to an exact commit in `global.R`, so
-  the same code installs the same versions later. Releases (tags such as `v0.1.0-allen`) mark
-  tested states.
+  20-run 200-year set. The modules and the R packages installed from GitHub are pinned to exact
+  commits in `global.R`. SpaDES.project, Require, reticulate, the CRAN packages and the Python
+  packages are not pinned; the `v0.1.0-allen` release notes list the main versions tested.
+  Releases (tags such as `v0.1.0-allen`) mark tested states.
 - This repository is kept in working order at those pins. Work on combining these modules with
   others (other harvest planners, fireSense, LandR growth) continues in
   [AllenLarocque/harvestIntegration](https://github.com/AllenLarocque/harvestIntegration).
