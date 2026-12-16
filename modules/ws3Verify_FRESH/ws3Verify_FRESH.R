@@ -13,7 +13,7 @@ defineModule(sim, list(
   loadOrder = list(after = c("spades_ws3", "spades_ws3_landrAge", "scfmSpread")),
   reqdPkgs = list(
     "data.table", "ggplot2", "terra", "reticulate", "geodata", "patchwork",
-    "PredictiveEcology/SpaDES.core@development (>= 3.0.3.9003)"
+    "PredictiveEcology/SpaDES.core@8f0571e3e9822d41c9134dfb6601670ffa2cd43b (>= 3.2.1.9083)" # keep equal to global.R's pin
   ),
   parameters = bindrows(
     defineParameter(".plots", "character", "png", NA, NA,
